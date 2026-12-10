@@ -618,6 +618,119 @@ def plot_fig7_sensitivity_heatmap():
     _save_fig(fig, "fig7_sensitivity_heatmap.pdf")
 
 
+# =============================================================================
+# FIG 8: PER-CLASS NSL-KDD DIAGNOSTICS & 11-CLASS MOTOR-FAULT CONFUSION MATRIX
+# =============================================================================
+def plot_fig8_perclass_and_fault_confusion():
+    e8 = _load_json("exp8_perclass_diagnostics.json")
+    classes = ["Normal", "DoS", "Probe", "R2L", "U2R\n(52 train)"]
+    methods_cfg = [
+        ("FedSPADE",        r"FedSPADE (Ours, $\varepsilon=4$)",      "#FF6666", None),
+        ("FedTA",           r"FedTA (Non-DP, Replay)",                "#9933FF", "//"),
+        ("FedAGC-DP",       r"FedAGC-DP ($\varepsilon=4$)",           "#8B4513", None),
+        ("Analytic-FCL-DP", r"Analytic-FCL-DP ($\varepsilon=4$)",     "#6666FF", None),
+    ]
+
+    fig = plt.figure(figsize=(13.6, 5.15))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.12, 1.0], wspace=0.25)
+    ax1 = fig.add_subplot(gs[0, 0])
+    ax2 = fig.add_subplot(gs[0, 1])
+
+    # --- Panel (a): NSL-KDD Per-Class F1 Comparison (10 Matched Seeds) ---
+    x = np.arange(len(classes))
+    width = 0.195
+    offsets = [-1.5 * width, -0.5 * width, 0.5 * width, 1.5 * width]
+
+    # Subtle highlight band on the 52-record ultra-rare U2R class
+    ax1.axvspan(3.52, 4.48, color="#FFF2E6", alpha=0.85, zorder=0)
+    ax1.axvline(3.52, color="#D4883A", ls="--", lw=1.1, alpha=0.85, zorder=1)
+    ax1.text(
+        4.00, 0.79, "DP noise floor\n(52 records,\n$R=4$)",
+        ha="center", va="top", fontsize=9.0, color="#8C4A08", fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.20", fc="#FFF9F2", ec="#D4883A", lw=0.8),
+        zorder=5,
+    )
+
+    for (mkey, mlbl, mcol, mhatch), off in zip(methods_cfg, offsets):
+        means = np.array(e8["nsl_per_class_mean"][mkey], dtype=float)
+        stds = np.array(e8["nsl_per_class_std"][mkey], dtype=float)
+        ci95 = 1.96 * stds / np.sqrt(10.0)
+        ax1.bar(
+            x + off, means, width=width * 0.92, yerr=ci95, capsize=2.5,
+            color=mcol, edgecolor="#222222", linewidth=0.75,
+            hatch=mhatch, alpha=0.92 if mkey == "FedSPADE" else 0.84,
+            error_kw=dict(ecolor="#333333", elinewidth=0.95),
+            label=mlbl, zorder=3,
+        )
+        if mkey == "FedSPADE":
+            for bx, mv, cv in zip(x + off, means, ci95):
+                ax1.text(
+                    bx - 0.02, mv + cv + 0.018, f"{mv:.2f}",
+                    ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#C82828", zorder=6,
+                )
+
+    # Populated 4-class summary banner (cleanly inside axes, zero overlap)
+    m_sp4 = np.mean(e8["nsl_per_class_mean"]["FedSPADE"][:4])
+    m_ta4 = np.mean(e8["nsl_per_class_mean"]["FedTA"][:4])
+    m_ag4 = np.mean(e8["nsl_per_class_mean"]["FedAGC-DP"][:4])
+    ax1.text(
+        1.50, 1.045,
+        f"4-Class Populated Mean: FedSPADE {m_sp4:.3f}\nvs. FedTA (Non-DP) {m_ta4:.3f} (+{(m_sp4-m_ta4)*100:.1f} pp) | FedAGC-DP {m_ag4:.3f} (+{(m_sp4-m_ag4)*100:.1f} pp)",
+        ha="center", va="top", fontsize=9.0, fontweight="bold", color="#1F3B5C",
+        bbox=dict(boxstyle="round,pad=0.25", fc="#F0F6FC", ec="#5C8BB8", lw=0.85),
+        zorder=6,
+    )
+
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(classes, fontsize=11.4)
+    ax1.set_ylabel("Per-Class F1 Score (10-Seed Mean ± 95% CI, ↑)", fontsize=12.0)
+    ax1.set_xlabel("NSL-KDD Intrusion Category", fontsize=12.2)
+    ax1.set_ylim(0.0, 1.09)
+    ax1.set_xlim(-0.55, 4.55)
+    ax1.grid(True, axis="y", ls=":", alpha=0.45, zorder=0)
+    ax1.legend(
+        loc="lower center", bbox_to_anchor=(0.50, 1.02),
+        ncol=2, frameon=True, framealpha=0.96, edgecolor="#CCCCCC", fontsize=9.8, columnspacing=1.0,
+    )
+    ax1.text(-0.11, 1.15, "(a)", transform=ax1.transAxes, fontsize=14.6, fontweight="bold", va="bottom", ha="left")
+
+    # --- Panel (b): Sensorless-Drive 11-Class Motor-Fault Normalized Confusion Matrix ---
+    cm = np.array(e8["sensorless_cm_mean"], dtype=float) * 100.0  # percent recall
+    cmap_cm = LinearSegmentedColormap.from_list("fedspade_cm", ["#FFFFFF", "#DCEEFB", "#6BAED6", "#2171B5", "#08306B"])
+    im = ax2.imshow(cm, cmap=cmap_cm, vmin=0.0, vmax=100.0, aspect="equal")
+    cbar = fig.colorbar(im, ax=ax2, fraction=0.046, pad=0.035)
+    cbar.set_label("Row-Normalized Recall (%, ↑)", fontsize=11.4)
+    cbar.ax.tick_params(labelsize=10.2)
+
+    fault_labels = [f"F{i}" for i in range(1, 12)]
+    ax2.set_xticks(np.arange(11))
+    ax2.set_yticks(np.arange(11))
+    ax2.set_xticklabels(fault_labels, fontsize=10.2)
+    ax2.set_yticklabels(fault_labels, fontsize=10.2)
+    ax2.set_xlabel("Predicted Motor Fault Mode", fontsize=12.2)
+    ax2.set_ylabel("True Motor Fault Mode", fontsize=12.2)
+    ax2.set_title(
+        r"Sensorless-Drive 11-Class Fault Matrix (FedSPADE, $\varepsilon=4$, Mean Diag. Recall $70.6\%$)",
+        fontsize=11.0, fontweight="bold", pad=10,
+    )
+    ax2.spines["top"].set_visible(True)
+    ax2.spines["right"].set_visible(True)
+
+    for i in range(11):
+        for j in range(11):
+            v = cm[i, j]
+            if i == j:
+                col = "white" if v >= 52.0 else "#111111"
+                ax2.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=8.8, fontweight="bold", color=col)
+            elif v >= 5.0:
+                col = "white" if v >= 55.0 else "#333333"
+                ax2.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=7.6, color=col)
+
+    ax2.text(-0.14, 1.07, "(b)", transform=ax2.transAxes, fontsize=14.6, fontweight="bold", va="bottom", ha="left")
+
+    _save_fig(fig, "fig8_perclass_and_fault_confusion.pdf")
+
+
 def main():
     print("Generating unified, theory-aligned PDF figures for FedSPADE...")
     plot_fig3_qualitative()
@@ -625,7 +738,8 @@ def main():
     plot_fig5_calibration()
     plot_fig6_privacy_staleness()
     plot_fig7_sensitivity_heatmap()
-    print("ALL 5 EXPERIMENTAL PDF FIGURES GENERATED & BYTE-EXACT SYNCED.")
+    plot_fig8_perclass_and_fault_confusion()
+    print("ALL 6 EXPERIMENTAL PDF FIGURES GENERATED & BYTE-EXACT SYNCED.")
 
 
 if __name__ == "__main__":

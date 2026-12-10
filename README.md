@@ -10,7 +10,7 @@ Official reproducibility code for the manuscript:
 
 ## Notice for *Advanced Engineering Informatics* Reviewers and Readers
 
-This repository contains the complete, self-contained implementation of **FedSPADE**, all nine published 2025–2026 federated continual learning (FCL/AFCL) baselines, two DP-matched baselines (`Analytic-FCL-DP`, `FedAGC-DP`), a federated gradient-boosted tree reference (`Fed-HistGBT`), and all scripts required to reproduce **Tables 2–6** and **Figures 3–7** of the manuscript.
+This repository contains the complete, self-contained implementation of **FedSPADE**, all nine published 2025–2026 federated continual learning (FCL/AFCL) baselines, two DP-matched baselines (`Analytic-FCL-DP`, `FedAGC-DP`), a federated gradient-boosted tree reference (`Fed-HistGBT`), and all scripts required to reproduce **Tables 2–6** and **Figures 3–8** of the manuscript.
 
 To streamline peer review and verification:
 - **Preprocessed leak-free benchmarks** (`data/processed/*.npz`, exact-feature-group-disjoint splits) are included directly so reviewers can run the full GPU suite immediately without manually downloading >400 MB of raw CSVs.
@@ -84,7 +84,7 @@ python tools/audit_privacy.py
 ```bash
 python make_tables.py                 # -> results/tables/formatted_latex_tables.tex
 python run_experiments.py --only exp6 # -> regenerates qualitative embeddings (~2s)
-python make_figures.py                # -> results/figures/fig3..fig7.pdf
+python make_figures.py                # -> results/figures/fig3..fig8.pdf
 ```
 
 ### 3. Re-Run Full GPU Experimental Campaign (Experiments 1–7)
@@ -104,10 +104,11 @@ python run_experiments.py --only exp1,exp3,exp7 --reuse-baselines
 | `exp1` | Table 2, Table 6, Figs. 4–5 | Staggered-wave benchmark, 4 datasets × 14 methods × 10 seeds (`2026–2035`) |
 | `exp2` | Table 3 | Open-set / zero-day detection, 4 datasets × 10 methods × 10 seeds (`2026–2035`) |
 | `exp3` | Table 4 | Equal-dimension ($d_r=288$) 7-variant component ablation × 10 seeds (`2026–2035`) |
-| `exp4` | Fig. 6(a) | Privacy–utility sweep ($\varepsilon \in \{1, 2, 4, 8, 16, \infty\}$) & Theorem 2B Weyl audit × 5 seeds (`2026–2030`) |
-| `exp5` | Fig. 6(b), Fig. 7 | Staleness stress ($1\times\to 12\times$, 5 seeds) & $(d_r \times \beta_{\mathrm{cb}})$ sensitivity grid (3 seeds) |
+| `exp4` | Fig. 7(a) | Privacy–utility sweep ($\varepsilon \in \{1, 2, 4, 8, 16, \infty\}$) & Theorem 2B Weyl audit × 5 seeds (`2026–2030`) |
+| `exp5` | Fig. 7(b), Fig. 8 | Staleness stress ($1\times\to 12\times$, 5 seeds) & $(d_r \times \beta_{\mathrm{cb}})$ sensitivity grid (3 seeds) |
 | `exp6` | Fig. 3 | Asynchronous arrival timeline & spectral-Mahalanobis t-SNE diagnostics |
 | `exp7` | Table 5 | Natural non-IID continuous drift ($\mathrm{Dirichlet}(0.25)$, zero affine shift) × 5 seeds (`2026–2030`) |
+| `exp8` | Fig. 6 | 10-seed NSL-KDD per-class F1 breakdown & 11-class Sensorless-Drive motor-fault confusion matrix |
 
 ---
 
