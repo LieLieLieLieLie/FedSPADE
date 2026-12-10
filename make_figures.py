@@ -458,7 +458,7 @@ def plot_fig6_privacy_staleness():
     ax_p.text(-0.12, 1.15, "(a)", transform=ax_p.transAxes, fontsize=14.8, fontweight="bold", va="bottom", ha="left")
 
     # Embedded Theorem 2B Weyl Spectral Concentration Log-Log Inset in clean open middle cavity
-    axins = ax_p.inset_axes([0.55, 0.40, 0.34, 0.23])
+    axins = ax_p.inset_axes([0.55, 0.43, 0.34, 0.21])
     axins.set_facecolor("white")
     axins.set_zorder(15)
     ds_runs = weyl_curves["edgeiiot"]["4.0"]
@@ -619,22 +619,27 @@ def plot_fig7_sensitivity_heatmap():
 
 
 # =============================================================================
-# FIG 8: PER-CLASS NSL-KDD DIAGNOSTICS & 11-CLASS MOTOR-FAULT CONFUSION MATRIX
+# FIG 8: PER-CLASS NSL-KDD DIAGNOSTICS & 11-CLASS MOTOR-FAULT MATRIX + MARGINAL
 # =============================================================================
 def plot_fig8_perclass_and_fault_confusion():
     e8 = _load_json("exp8_perclass_diagnostics.json")
     classes = ["Normal", "DoS", "Probe", "R2L", "U2R\n(52 train)"]
+    # Exact strict color priority: FedSPADE=#FF6666, then #FFAA53, #50CC55, #3399FF
     methods_cfg = [
         ("FedSPADE",        r"FedSPADE (Ours, $\varepsilon=4$)",      "#FF6666", None),
-        ("FedTA",           r"FedTA (Non-DP, Replay)",                "#9933FF", "//"),
-        ("FedAGC-DP",       r"FedAGC-DP ($\varepsilon=4$)",           "#8B4513", None),
-        ("Analytic-FCL-DP", r"Analytic-FCL-DP ($\varepsilon=4$)",     "#6666FF", None),
+        ("FedTA",           r"FedTA (Non-DP, Replay)",                "#FFAA53", "//"),
+        ("FedAGC-DP",       r"FedAGC-DP ($\varepsilon=4$)",           "#50CC55", None),
+        ("Analytic-FCL-DP", r"Analytic-FCL-DP ($\varepsilon=4$)",     "#3399FF", None),
     ]
 
-    fig = plt.figure(figsize=(13.6, 5.15))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.12, 1.0], wspace=0.25)
-    ax1 = fig.add_subplot(gs[0, 0])
-    ax2 = fig.add_subplot(gs[0, 1])
+    fig = plt.figure(figsize=(14.4, 5.65))
+    gs_left = fig.add_gridspec(1, 1, left=0.055, right=0.495, top=0.84, bottom=0.14)
+    gs_right = fig.add_gridspec(1, 3, left=0.555, right=0.955, top=0.84, bottom=0.14,
+                                width_ratios=[4.4, 1.40, 0.24], wspace=0.08)
+    ax1 = fig.add_subplot(gs_left[0, 0])
+    ax2 = fig.add_subplot(gs_right[0, 0])
+    ax_marg = fig.add_subplot(gs_right[0, 1])
+    cax = fig.add_subplot(gs_right[0, 2])
 
     # --- Panel (a): NSL-KDD Per-Class F1 Comparison (10 Matched Seeds) ---
     x = np.arange(len(classes))
@@ -642,76 +647,96 @@ def plot_fig8_perclass_and_fault_confusion():
     offsets = [-1.5 * width, -0.5 * width, 0.5 * width, 1.5 * width]
 
     # Subtle highlight band on the 52-record ultra-rare U2R class
-    ax1.axvspan(3.52, 4.48, color="#FFF2E6", alpha=0.85, zorder=0)
-    ax1.axvline(3.52, color="#D4883A", ls="--", lw=1.1, alpha=0.85, zorder=1)
+    ax1.axvspan(3.52, 4.48, color="#FFF4F4", alpha=0.92, zorder=0)
+    ax1.axvline(3.52, color="#D9534F", ls="--", lw=1.25, alpha=0.85, zorder=1)
     ax1.text(
-        4.00, 0.79, "DP noise floor\n(52 records,\n$R=4$)",
-        ha="center", va="top", fontsize=9.0, color="#8C4A08", fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.20", fc="#FFF9F2", ec="#D4883A", lw=0.8),
+        4.00, 0.77, "DP noise floor\n(52 records,\n$R=4$)",
+        ha="center", va="top", fontsize=10.5, color="#A62626", fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.22", fc="#FFFDFD", ec="#FF6666", lw=0.9),
         zorder=5,
     )
+
+    m_sp4 = float(np.mean(e8["nsl_per_class_mean"]["FedSPADE"][:4]))
+    m_ta4 = float(np.mean(e8["nsl_per_class_mean"]["FedTA"][:4]))
+    m_ag4 = float(np.mean(e8["nsl_per_class_mean"]["FedAGC-DP"][:4]))
+
+    # Horizontal 4-class populated mean reference lines across classes 0..3
+    ax1.hlines(m_sp4, -0.48, 3.48, colors="#FF6666", linestyles="--", lw=1.4, alpha=0.80, zorder=2)
+    ax1.hlines(m_ta4, -0.48, 3.48, colors="#D9822B", linestyles=":", lw=1.4, alpha=0.85, zorder=2)
 
     for (mkey, mlbl, mcol, mhatch), off in zip(methods_cfg, offsets):
         means = np.array(e8["nsl_per_class_mean"][mkey], dtype=float)
         stds = np.array(e8["nsl_per_class_std"][mkey], dtype=float)
         ci95 = 1.96 * stds / np.sqrt(10.0)
         ax1.bar(
-            x + off, means, width=width * 0.92, yerr=ci95, capsize=2.5,
-            color=mcol, edgecolor="#222222", linewidth=0.75,
-            hatch=mhatch, alpha=0.92 if mkey == "FedSPADE" else 0.84,
-            error_kw=dict(ecolor="#333333", elinewidth=0.95),
+            x + off, means, width=width * 0.92, yerr=ci95, capsize=2.8,
+            color=mcol, edgecolor="#222222", linewidth=0.85,
+            hatch=mhatch, alpha=0.95 if mkey == "FedSPADE" else 0.88,
+            error_kw=dict(ecolor="#222222", elinewidth=1.05),
             label=mlbl, zorder=3,
         )
         if mkey == "FedSPADE":
             for bx, mv, cv in zip(x + off, means, ci95):
                 ax1.text(
                     bx - 0.02, mv + cv + 0.018, f"{mv:.2f}",
-                    ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#C82828", zorder=6,
+                    ha="center", va="bottom", fontsize=10.2, fontweight="bold", color="#C82828", zorder=6,
                 )
 
-    # Populated 4-class summary banner (cleanly inside axes, zero overlap)
-    m_sp4 = np.mean(e8["nsl_per_class_mean"]["FedSPADE"][:4])
-    m_ta4 = np.mean(e8["nsl_per_class_mean"]["FedTA"][:4])
-    m_ag4 = np.mean(e8["nsl_per_class_mean"]["FedAGC-DP"][:4])
+    # Direct DP-matched gain annotation on R2L (class 3)
+    r2l_sp = float(e8["nsl_per_class_mean"]["FedSPADE"][3])
+    r2l_ag = float(e8["nsl_per_class_mean"]["FedAGC-DP"][3])
+    ax1.annotate(
+        f"+{(r2l_sp - r2l_ag)*100:.1f} pp\nvs. DP",
+        xy=(3 + offsets[2], r2l_ag + 0.09),
+        xytext=(3 + offsets[2] + 0.06, 0.56),
+        ha="center", va="bottom", fontsize=9.8, fontweight="bold", color="#1B7A23",
+        arrowprops=dict(arrowstyle="<->", color="#1B7A23", lw=1.25),
+        bbox=dict(boxstyle="round,pad=0.16", fc="#F3FFF4", ec="#50CC55", lw=0.85),
+        zorder=7,
+    )
+
+    # Populated 4-class summary banner
     ax1.text(
-        1.50, 1.045,
+        1.48, 1.08,
         f"4-Class Populated Mean: FedSPADE {m_sp4:.3f}\nvs. FedTA (Non-DP) {m_ta4:.3f} (+{(m_sp4-m_ta4)*100:.1f} pp) | FedAGC-DP {m_ag4:.3f} (+{(m_sp4-m_ag4)*100:.1f} pp)",
-        ha="center", va="top", fontsize=9.0, fontweight="bold", color="#1F3B5C",
-        bbox=dict(boxstyle="round,pad=0.25", fc="#F0F6FC", ec="#5C8BB8", lw=0.85),
+        ha="center", va="top", fontsize=10.2, fontweight="bold", color="#222222",
+        bbox=dict(boxstyle="round,pad=0.26", fc="#FFF7F7", ec="#FF6666", lw=0.95),
         zorder=6,
     )
 
     ax1.set_xticks(x)
-    ax1.set_xticklabels(classes, fontsize=11.4)
-    ax1.set_ylabel("Per-Class F1 Score (10-Seed Mean ± 95% CI, ↑)", fontsize=12.0)
-    ax1.set_xlabel("NSL-KDD Intrusion Category", fontsize=12.2)
-    ax1.set_ylim(0.0, 1.09)
+    ax1.set_xticklabels(classes, fontsize=12.4)
+    ax1.tick_params(axis="y", labelsize=12.0)
+    ax1.set_ylabel("Per-Class F1 Score (10-Seed Mean ± 95% CI, ↑)", fontsize=13.2)
+    ax1.set_xlabel("NSL-KDD Intrusion Category", fontsize=13.2)
+    ax1.set_ylim(0.0, 1.12)
     ax1.set_xlim(-0.55, 4.55)
     ax1.grid(True, axis="y", ls=":", alpha=0.45, zorder=0)
     ax1.legend(
         loc="lower center", bbox_to_anchor=(0.50, 1.02),
-        ncol=2, frameon=True, framealpha=0.96, edgecolor="#CCCCCC", fontsize=9.8, columnspacing=1.0,
+        ncol=2, frameon=True, framealpha=0.96, edgecolor="#CCCCCC", fontsize=11.0, columnspacing=0.9,
     )
-    ax1.text(-0.11, 1.15, "(a)", transform=ax1.transAxes, fontsize=14.6, fontweight="bold", va="bottom", ha="left")
+    ax1.text(-0.12, 1.15, "(a)", transform=ax1.transAxes, fontsize=15.5, fontweight="bold", va="bottom", ha="left")
 
-    # --- Panel (b): Sensorless-Drive 11-Class Motor-Fault Normalized Confusion Matrix ---
-    cm = np.array(e8["sensorless_cm_mean"], dtype=float) * 100.0  # percent recall
-    cmap_cm = LinearSegmentedColormap.from_list("fedspade_cm", ["#FFFFFF", "#DCEEFB", "#6BAED6", "#2171B5", "#08306B"])
-    im = ax2.imshow(cm, cmap=cmap_cm, vmin=0.0, vmax=100.0, aspect="equal")
-    cbar = fig.colorbar(im, ax=ax2, fraction=0.046, pad=0.035)
-    cbar.set_label("Row-Normalized Recall (%, ↑)", fontsize=11.4)
-    cbar.ax.tick_params(labelsize=10.2)
+    # --- Panel (b): Sensorless-Drive 11-Class Motor-Fault Matrix (CMAP_POS: White -> #FF4F4F) + Marginal F1 ---
+    cm = np.array(e8["sensorless_cm_mean"], dtype=float) * 100.0
+    f1_sens = np.array(e8["sensorless_per_class_f1_mean"], dtype=float) * 100.0
+
+    im = ax2.imshow(cm, cmap=CMAP_POS, vmin=0.0, vmax=100.0, aspect="auto")
+    cbar = fig.colorbar(im, cax=cax)
+    cbar.set_label("Row-Normalized Recall (%, ↑)", fontsize=12.6)
+    cbar.ax.tick_params(labelsize=11.2)
 
     fault_labels = [f"F{i}" for i in range(1, 12)]
     ax2.set_xticks(np.arange(11))
     ax2.set_yticks(np.arange(11))
-    ax2.set_xticklabels(fault_labels, fontsize=10.2)
-    ax2.set_yticklabels(fault_labels, fontsize=10.2)
-    ax2.set_xlabel("Predicted Motor Fault Mode", fontsize=12.2)
-    ax2.set_ylabel("True Motor Fault Mode", fontsize=12.2)
+    ax2.set_xticklabels(fault_labels, fontsize=11.2)
+    ax2.set_yticklabels(fault_labels, fontsize=11.2)
+    ax2.set_xlabel("Predicted Motor Fault Mode", fontsize=13.2)
+    ax2.set_ylabel("True Motor Fault Mode", fontsize=13.2)
     ax2.set_title(
-        r"Sensorless-Drive 11-Class Fault Matrix (FedSPADE, $\varepsilon=4$, Mean Diag. Recall $70.6\%$)",
-        fontsize=11.0, fontweight="bold", pad=10,
+        r"Sensorless-Drive Fault Matrix ($\varepsilon=4$, Recall $70.6\%$)",
+        fontsize=12.4, fontweight="bold", pad=10,
     )
     ax2.spines["top"].set_visible(True)
     ax2.spines["right"].set_visible(True)
@@ -720,13 +745,28 @@ def plot_fig8_perclass_and_fault_confusion():
         for j in range(11):
             v = cm[i, j]
             if i == j:
-                col = "white" if v >= 52.0 else "#111111"
-                ax2.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=8.8, fontweight="bold", color=col)
+                col = "white" if v >= 58.0 else "#1A1A1A"
+                ax2.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=9.8, fontweight="bold", color=col)
             elif v >= 5.0:
-                col = "white" if v >= 55.0 else "#333333"
-                ax2.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=7.6, color=col)
+                ax2.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=8.6, color="#333333")
 
-    ax2.text(-0.14, 1.07, "(b)", transform=ax2.transAxes, fontsize=14.6, fontweight="bold", va="bottom", ha="left")
+    # Marginal horizontal bar plot: Per-Class F1 (%, ↑) aligned with F1..F11
+    y_pos = np.arange(11)
+    ax_marg.barh(y_pos, f1_sens, height=0.68, color="#FF6666", edgecolor="#222222", linewidth=0.75, alpha=0.90, zorder=3)
+    mean_f1 = float(f1_sens.mean())
+    ax_marg.axvline(mean_f1, color="#222222", ls="--", lw=1.25, zorder=4)
+    for yi, fv in zip(y_pos, f1_sens):
+        ax_marg.text(fv + 2.5, yi, f"{fv:.0f}%", va="center", ha="left", fontsize=9.2, fontweight="bold", color="#222222")
+    ax_marg.set_ylim(10.5, -0.5)
+    ax_marg.set_xlim(0.0, 128.0)
+    ax_marg.set_yticks([])
+    ax_marg.set_xticks([0, 50, 100])
+    ax_marg.tick_params(axis="x", labelsize=10.8)
+    ax_marg.set_xlabel("Class F1 (%, ↑)", fontsize=12.0)
+    ax_marg.set_title(f"Mean F1\n{mean_f1:.1f}%", fontsize=11.0, fontweight="bold", color="#C82828", pad=6)
+    ax_marg.grid(True, axis="x", ls=":", alpha=0.45, zorder=0)
+
+    ax2.text(-0.14, 1.07, "(b)", transform=ax2.transAxes, fontsize=15.5, fontweight="bold", va="bottom", ha="left")
 
     _save_fig(fig, "fig8_perclass_and_fault_confusion.pdf")
 
