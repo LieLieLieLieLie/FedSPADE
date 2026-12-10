@@ -473,9 +473,12 @@ class FedSPADERunner(BaseMethodRunner):
             else:
                 Q_deb = Q_raw
             W_act = W_raw / torch.sqrt(Q_deb).unsqueeze(0)
+            s_canon = float(
+                np.clip(LOGIT_COEF * math.log(max(A_cnt, 2)) * max(1.0, (A_cnt / 6.0) ** 0.75), 15.0, LOGIT_MAX)
+            )
             pi_hat = N_act / N_act.sum()
             log_pi = torch.log(torch.clamp(pi_hat, min=1e-3))
-            b_act = -self.cfg.tau_la * (log_pi - log_pi.mean())
+            b_act = -(self.cfg.tau_la / s_canon) * (log_pi - log_pi.mean())
 
         self.mu_deb[act_i] = mu_js
         self.spec_W.zero_()

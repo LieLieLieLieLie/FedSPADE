@@ -179,7 +179,9 @@ class MultiResSpectralBank(nn.Module):
 
         if self.use_periodic:
             ang = x.unsqueeze(-1) * self.freqs.unsqueeze(0) + self.phases.unsqueeze(0)
-            f_per = torch.cat([torch.sin(ang), torch.cos(ang)], dim=-1).reshape(x.shape[0], -1) @ self.P0
+            s_part = torch.sin(ang) - 0.5 * torch.sin(self.phases).unsqueeze(0)
+            c_part = torch.cos(ang) - 0.5 * torch.cos(self.phases).unsqueeze(0)
+            f_per = torch.cat([s_part, c_part], dim=-1).reshape(x.shape[0], -1) @ self.P0
         else:
             f_per = x_sq @ self.P_per_lin
 

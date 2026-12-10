@@ -115,13 +115,13 @@ python run_experiments.py --only exp1,exp3,exp7 --reuse-baselines
 
 | Benchmark / Metric | FedSPADE (Ours, $\varepsilon=4$) | Best Non-DP FCL Baseline | Best DP-Matched Baseline |
 |---|---:|---:|---:|
-| **Table 2 — 4-Dataset Avg Macro-F1** | **0.651 ± 0.011** | 0.570 (FedAGC) / 0.583 (Fed-HistGBT) | 0.243 (FedAGC-DP) |
-| **Table 2 — Edge-IIoT / CICIoT23 / Sensorless** | **0.655 / 0.685 / 0.687** | 0.588 / 0.569 / 0.680 | 0.263 / 0.193 / 0.139 |
-| **Table 2 — BalAcc / Shifted-F1 / AIA-F1** | **0.662 / 0.624 / 0.669** | 0.621 / 0.567 / 0.659 | 0.322 / 0.240 / 0.346 |
-| **Fig. 5 — Global ECE / psECE ($\downarrow$)** | **0.067 / 0.097** | 0.127 / 0.173 | 0.211 / 0.289 |
-| **Table 3 — Open-Set OOD-AUROC / TPR@5%FPR** | **0.798 ± 0.006 / 40.8%** | 0.721 / 27.7% (FedProTIP) | — |
+| **Table 2 — 4-Dataset Avg Macro-F1** | **0.656 ± 0.013** | 0.570 (FedAGC) / 0.583 (Fed-HistGBT) | 0.243 (FedAGC-DP) |
+| **Table 2 — Edge-IIoT / CICIoT23 / Sensorless** | **0.654 / 0.686 / 0.702** | 0.588 / 0.569 / 0.680 | 0.263 / 0.193 / 0.139 |
+| **Table 2 — BalAcc / Shifted-F1 / AIA-F1** | **0.668 / 0.628 / 0.673** | 0.621 / 0.567 / 0.659 | 0.322 / 0.240 / 0.346 |
+| **Fig. 5 — Global ECE / psECE ($\downarrow$)** | **0.084 / 0.131** | 0.127 / 0.173 | 0.211 / 0.289 |
+| **Table 3 — Open-Set OOD-AUROC / TPR@5%FPR** | **0.799 ± 0.007 / 41.2%** | 0.721 / 27.7% (FedProTIP) | — |
 | **Table 4 — 7-Column Controlled Ablation** | **7/7 #1 (Full)** | — | — |
-| **Table 5 — Natural-Drift Avg Macro-F1 / Sensorless** | **0.650 ± 0.015 / 0.687** | 0.562 / 0.663 | 0.260 / 0.147 |
+| **Table 5 — Natural-Drift Avg Macro-F1 / Sensorless** | **0.658 ± 0.008 / 0.714** | 0.562 / 0.663 | 0.260 / 0.147 |
 | **Table 6 — Comm./Event / Server Memory ($\downarrow$)** | **25.7 KB / 51.5 KB** | 149.6 KB / 586.5 KB (Analytic-FCL) | 149.6 KB / 586.5 KB |
 
 ---

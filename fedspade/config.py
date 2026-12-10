@@ -119,7 +119,7 @@ class ExperimentConfig:
     gamma_weyl_coeff: float = 0.03       # Per-block noise-floor adaptive ridge multiplier
     weyl_shrink_coeff: float = 0.40      # Per-block Weyl bulk-edge spectral shrinkage factor
     q_deb_floor: float = 0.20            # Trace-debiased quadratic norm floor for whitened cosine head
-    tau_la: float = 0.005                # Light Menon prior logit-adjustment scale on unit-cosine margins
+    tau_la: float = 0.55                 # Logit-space Menon prior-adjustment scale on calibrated margins
     gamma_ood: float = 0.002             # Block-scaled Mahalanobis precision ridge
     ood_energy_weight: float = 1.0       # Calibrated free-energy weight in Tri-Modal Dual-Space OOD score
     em_damping: float = 0.70             # Damped unsupervised label-shift EM contraction factor
