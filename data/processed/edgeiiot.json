@@ -1,0 +1,45 @@
+{
+  "name": "Edge-IIoTset",
+  "num_classes": 6,
+  "num_features": 14,
+  "feature_names": [
+    "tcp.len",
+    "tcp.seq",
+    "tcp.checksum",
+    "tcp.ack",
+    "dns.qry.name.len",
+    "tcp.flags",
+    "tcp.ack_raw",
+    "http.request.version",
+    "mqtt.protoname",
+    "mqtt.len",
+    "http.referer",
+    "tcp.connection.rst",
+    "udp.time_delta",
+    "tcp.connection.synack"
+  ],
+  "class_names": [
+    "DDoS",
+    "DoS/Flood",
+    "Scan/Recon",
+    "Injection",
+    "MITM/Malware",
+    "Benign"
+  ],
+  "train_counts": {
+    "0": 8000,
+    "1": 4000,
+    "2": 4000,
+    "3": 2000,
+    "4": 2000,
+    "5": 16000
+  },
+  "test_counts": {
+    "0": 1200,
+    "1": 1200,
+    "2": 1200,
+    "3": 1200,
+    "4": 1200,
+    "5": 1200
+  }
+}

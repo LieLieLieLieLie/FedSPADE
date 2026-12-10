@@ -1,0 +1,20 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw source datasets (large CSVs; see README.md for official download links)
+data/CICIoT2023/
+data/EdgeIIoTset/
+data/NSL_KDD/
+data/Sensorless/
+
+# Large regenerable qualitative embedding dump (regenerated in ~2s via: python run_experiments.py --only exp6)
+results/models/exp6_qualitative_embeddings.npz
+
+# Local scratch / development logs
+results/logs/
+*.log
+.DS_Store
+Thumbs.db

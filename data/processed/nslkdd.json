@@ -1,0 +1,28 @@
+{
+  "name": "NSL-KDD",
+  "num_classes": 5,
+  "num_features": 64,
+  "class_names": [
+    "Normal",
+    "DoS",
+    "Probe",
+    "R2L",
+    "U2R"
+  ],
+  "train_counts": {
+    "0": 16000,
+    "1": 16000,
+    "2": 11656,
+    "3": 995,
+    "4": 52
+  },
+  "test_counts": {
+    "0": 9711,
+    "1": 7460,
+    "2": 2421,
+    "3": 2885,
+    "4": 67
+  },
+  "unseen_subtype_test_count": 3750,
+  "total_test_count": 22544
+}

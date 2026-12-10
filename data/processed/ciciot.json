@@ -1,0 +1,47 @@
+{
+  "name": "CICIoT2023",
+  "num_classes": 6,
+  "num_features": 16,
+  "feature_names": [
+    "flow_duration",
+    "Header_Length",
+    "Protocol Type",
+    "Rate",
+    "Srate",
+    "syn_count",
+    "urg_count",
+    "rst_count",
+    "Tot sum",
+    "Min",
+    "Max",
+    "AVG",
+    "Tot size",
+    "IAT",
+    "Magnitue",
+    "Variance"
+  ],
+  "class_names": [
+    "DDoS",
+    "DoS",
+    "Mirai",
+    "Recon",
+    "Spoofing",
+    "Benign"
+  ],
+  "train_counts": {
+    "0": 16000,
+    "1": 11200,
+    "2": 7200,
+    "3": 4800,
+    "4": 2880,
+    "5": 1920
+  },
+  "test_counts": {
+    "0": 1200,
+    "1": 1200,
+    "2": 1200,
+    "3": 1200,
+    "4": 1200,
+    "5": 1200
+  }
+}

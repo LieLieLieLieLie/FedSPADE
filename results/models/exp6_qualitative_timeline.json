@@ -1,0 +1,1413 @@
+{
+  "edgeiiot_timeline": {
+    "waves": [
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "class_first_seen_step": {
+      "0": 0,
+      "1": 40,
+      "2": 22,
+      "3": 40,
+      "4": 0,
+      "5": 22
+    },
+    "class_exposure_matrix": [
+      [
+        500,
+        0,
+        0,
+        0,
+        61,
+        0
+      ],
+      [
+        192,
+        0,
+        0,
+        0,
+        120,
+        0
+      ],
+      [
+        528,
+        0,
+        0,
+        0,
+        76,
+        0
+      ],
+      [
+        458,
+        0,
+        0,
+        0,
+        61,
+        0
+      ],
+      [
+        561,
+        0,
+        0,
+        0,
+        378,
+        0
+      ],
+      [
+        171,
+        0,
+        0,
+        0,
+        215,
+        0
+      ],
+      [
+        132,
+        0,
+        0,
+        0,
+        318,
+        0
+      ],
+      [
+        382,
+        0,
+        0,
+        0,
+        129,
+        0
+      ],
+      [
+        653,
+        0,
+        0,
+        0,
+        61,
+        0
+      ],
+      [
+        262,
+        0,
+        0,
+        0,
+        223,
+        0
+      ],
+      [
+        192,
+        0,
+        0,
+        0,
+        215,
+        0
+      ],
+      [
+        295,
+        0,
+        0,
+        0,
+        76,
+        0
+      ],
+      [
+        459,
+        0,
+        0,
+        0,
+        169,
+        0
+      ],
+      [
+        192,
+        0,
+        0,
+        0,
+        215,
+        0
+      ],
+      [
+        127,
+        0,
+        0,
+        0,
+        61,
+        0
+      ],
+      [
+        725,
+        0,
+        0,
+        0,
+        33,
+        0
+      ],
+      [
+        369,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        132,
+        0,
+        0,
+        0,
+        458,
+        0
+      ],
+      [
+        301,
+        0,
+        0,
+        0,
+        117,
+        0
+      ],
+      [
+        353,
+        0,
+        0,
+        0,
+        129,
+        0
+      ],
+      [
+        47,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        181,
+        0,
+        0,
+        0,
+        64,
+        0
+      ],
+      [
+        0,
+        0,
+        151,
+        0,
+        95,
+        126
+      ],
+      [
+        0,
+        0,
+        247,
+        0,
+        254,
+        343
+      ],
+      [
+        0,
+        0,
+        72,
+        0,
+        0,
+        445
+      ],
+      [
+        262,
+        0,
+        138,
+        0,
+        0,
+        321
+      ],
+      [
+        0,
+        0,
+        436,
+        0,
+        0,
+        122
+      ],
+      [
+        0,
+        0,
+        151,
+        0,
+        0,
+        219
+      ],
+      [
+        0,
+        0,
+        429,
+        0,
+        238,
+        127
+      ],
+      [
+        220,
+        0,
+        33,
+        0,
+        0,
+        210
+      ],
+      [
+        0,
+        0,
+        384,
+        0,
+        64,
+        31
+      ],
+      [
+        0,
+        0,
+        289,
+        0,
+        0,
+        270
+      ],
+      [
+        132,
+        0,
+        12,
+        0,
+        0,
+        214
+      ],
+      [
+        0,
+        0,
+        83,
+        0,
+        0,
+        412
+      ],
+      [
+        0,
+        0,
+        328,
+        0,
+        275,
+        312
+      ],
+      [
+        0,
+        0,
+        151,
+        0,
+        0,
+        336
+      ],
+      [
+        232,
+        0,
+        152,
+        0,
+        0,
+        217
+      ],
+      [
+        264,
+        0,
+        99,
+        0,
+        0,
+        316
+      ],
+      [
+        0,
+        0,
+        536,
+        0,
+        0,
+        126
+      ],
+      [
+        0,
+        0,
+        93,
+        0,
+        76,
+        115
+      ],
+      [
+        142,
+        102,
+        33,
+        397,
+        0,
+        0
+      ],
+      [
+        136,
+        322,
+        136,
+        86,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        273,
+        0,
+        277,
+        371
+      ],
+      [
+        0,
+        0,
+        238,
+        0,
+        0,
+        390
+      ],
+      [
+        0,
+        160,
+        0,
+        165,
+        0,
+        239
+      ],
+      [
+        0,
+        63,
+        0,
+        67,
+        0,
+        282
+      ],
+      [
+        132,
+        0,
+        12,
+        0,
+        0,
+        214
+      ],
+      [
+        0,
+        365,
+        0,
+        302,
+        0,
+        286
+      ],
+      [
+        0,
+        545,
+        0,
+        114,
+        0,
+        283
+      ],
+      [
+        0,
+        335,
+        0,
+        19,
+        0,
+        208
+      ],
+      [
+        0,
+        53,
+        0,
+        165,
+        0,
+        270
+      ],
+      [
+        0,
+        465,
+        0,
+        51,
+        0,
+        222
+      ],
+      [
+        111,
+        24,
+        99,
+        125,
+        0,
+        0
+      ],
+      [
+        115,
+        163,
+        33,
+        374,
+        0,
+        0
+      ],
+      [
+        0,
+        525,
+        0,
+        19,
+        0,
+        269
+      ],
+      [
+        104,
+        322,
+        104,
+        100,
+        0,
+        0
+      ],
+      [
+        0,
+        160,
+        0,
+        165,
+        0,
+        268
+      ],
+      [
+        0,
+        552,
+        0,
+        28,
+        0,
+        249
+      ],
+      [
+        115,
+        366,
+        115,
+        87,
+        0,
+        0
+      ],
+      [
+        0,
+        123,
+        0,
+        362,
+        0,
+        286
+      ]
+    ],
+    "staleness_mean": 8.083333333333334,
+    "staleness_max": 27,
+    "staleness_p90": 15.200000000000003,
+    "total_wall_time": 8.94626822034791,
+    "arrival_timeline": [
+      {
+        "arrival_idx": 0,
+        "server_step": 0,
+        "wall_time": 0.4059,
+        "client_id": 7,
+        "start_version": 0,
+        "staleness": 0,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 561
+      },
+      {
+        "arrival_idx": 1,
+        "server_step": 1,
+        "wall_time": 0.5377,
+        "client_id": 1,
+        "start_version": 0,
+        "staleness": 1,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 312
+      },
+      {
+        "arrival_idx": 2,
+        "server_step": 2,
+        "wall_time": 0.84,
+        "client_id": 3,
+        "start_version": 0,
+        "staleness": 2,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 604
+      },
+      {
+        "arrival_idx": 3,
+        "server_step": 3,
+        "wall_time": 1.0339,
+        "client_id": 7,
+        "start_version": 1,
+        "staleness": 2,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 519
+      },
+      {
+        "arrival_idx": 4,
+        "server_step": 4,
+        "wall_time": 1.1623,
+        "client_id": 9,
+        "start_version": 0,
+        "staleness": 4,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 939
+      },
+      {
+        "arrival_idx": 5,
+        "server_step": 5,
+        "wall_time": 1.1698,
+        "client_id": 1,
+        "start_version": 2,
+        "staleness": 3,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 386
+      },
+      {
+        "arrival_idx": 6,
+        "server_step": 6,
+        "wall_time": 1.6457,
+        "client_id": 0,
+        "start_version": 0,
+        "staleness": 6,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 450
+      },
+      {
+        "arrival_idx": 7,
+        "server_step": 7,
+        "wall_time": 1.6541,
+        "client_id": 4,
+        "start_version": 0,
+        "staleness": 7,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 511
+      },
+      {
+        "arrival_idx": 8,
+        "server_step": 8,
+        "wall_time": 1.6973,
+        "client_id": 7,
+        "start_version": 4,
+        "staleness": 4,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 714
+      },
+      {
+        "arrival_idx": 9,
+        "server_step": 9,
+        "wall_time": 1.7341,
+        "client_id": 6,
+        "start_version": 0,
+        "staleness": 9,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 485
+      },
+      {
+        "arrival_idx": 10,
+        "server_step": 10,
+        "wall_time": 1.8092,
+        "client_id": 1,
+        "start_version": 6,
+        "staleness": 4,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 407
+      },
+      {
+        "arrival_idx": 11,
+        "server_step": 11,
+        "wall_time": 2.0747,
+        "client_id": 3,
+        "start_version": 3,
+        "staleness": 8,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 371
+      },
+      {
+        "arrival_idx": 12,
+        "server_step": 12,
+        "wall_time": 2.2915,
+        "client_id": 2,
+        "start_version": 0,
+        "staleness": 12,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 628
+      },
+      {
+        "arrival_idx": 13,
+        "server_step": 13,
+        "wall_time": 2.3003,
+        "client_id": 1,
+        "start_version": 11,
+        "staleness": 2,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 407
+      },
+      {
+        "arrival_idx": 14,
+        "server_step": 14,
+        "wall_time": 2.3115,
+        "client_id": 7,
+        "start_version": 9,
+        "staleness": 5,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 188
+      },
+      {
+        "arrival_idx": 15,
+        "server_step": 15,
+        "wall_time": 2.5416,
+        "client_id": 9,
+        "start_version": 5,
+        "staleness": 10,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 758
+      },
+      {
+        "arrival_idx": 16,
+        "server_step": 16,
+        "wall_time": 2.7879,
+        "client_id": 7,
+        "start_version": 15,
+        "staleness": 1,
+        "active_classes": [
+          0
+        ],
+        "regime": 0,
+        "n_samples": 369
+      },
+      {
+        "arrival_idx": 17,
+        "server_step": 17,
+        "wall_time": 2.9747,
+        "client_id": 0,
+        "start_version": 7,
+        "staleness": 10,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 590
+      },
+      {
+        "arrival_idx": 18,
+        "server_step": 18,
+        "wall_time": 3.2171,
+        "client_id": 8,
+        "start_version": 0,
+        "staleness": 18,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 418
+      },
+      {
+        "arrival_idx": 19,
+        "server_step": 19,
+        "wall_time": 3.2265,
+        "client_id": 4,
+        "start_version": 8,
+        "staleness": 11,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 482
+      },
+      {
+        "arrival_idx": 20,
+        "server_step": 20,
+        "wall_time": 3.2471,
+        "client_id": 7,
+        "start_version": 17,
+        "staleness": 3,
+        "active_classes": [
+          0
+        ],
+        "regime": 0,
+        "n_samples": 47
+      },
+      {
+        "arrival_idx": 21,
+        "server_step": 21,
+        "wall_time": 3.2973,
+        "client_id": 5,
+        "start_version": 0,
+        "staleness": 21,
+        "active_classes": [
+          0,
+          4
+        ],
+        "regime": 0,
+        "n_samples": 245
+      },
+      {
+        "arrival_idx": 22,
+        "server_step": 22,
+        "wall_time": 3.3361,
+        "client_id": 1,
+        "start_version": 14,
+        "staleness": 8,
+        "active_classes": [
+          2,
+          4,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 372
+      },
+      {
+        "arrival_idx": 23,
+        "server_step": 23,
+        "wall_time": 3.4714,
+        "client_id": 9,
+        "start_version": 16,
+        "staleness": 7,
+        "active_classes": [
+          2,
+          4,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 844
+      },
+      {
+        "arrival_idx": 24,
+        "server_step": 24,
+        "wall_time": 3.8902,
+        "client_id": 7,
+        "start_version": 21,
+        "staleness": 3,
+        "active_classes": [
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 517
+      },
+      {
+        "arrival_idx": 25,
+        "server_step": 25,
+        "wall_time": 4.2036,
+        "client_id": 6,
+        "start_version": 10,
+        "staleness": 15,
+        "active_classes": [
+          0,
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 721
+      },
+      {
+        "arrival_idx": 26,
+        "server_step": 26,
+        "wall_time": 4.479,
+        "client_id": 7,
+        "start_version": 25,
+        "staleness": 1,
+        "active_classes": [
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 558
+      },
+      {
+        "arrival_idx": 27,
+        "server_step": 27,
+        "wall_time": 4.6499,
+        "client_id": 1,
+        "start_version": 23,
+        "staleness": 4,
+        "active_classes": [
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 370
+      },
+      {
+        "arrival_idx": 28,
+        "server_step": 28,
+        "wall_time": 4.8442,
+        "client_id": 9,
+        "start_version": 24,
+        "staleness": 4,
+        "active_classes": [
+          2,
+          4,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 794
+      },
+      {
+        "arrival_idx": 29,
+        "server_step": 29,
+        "wall_time": 4.9051,
+        "client_id": 4,
+        "start_version": 20,
+        "staleness": 9,
+        "active_classes": [
+          0,
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 463
+      },
+      {
+        "arrival_idx": 30,
+        "server_step": 30,
+        "wall_time": 5.029,
+        "client_id": 5,
+        "start_version": 22,
+        "staleness": 8,
+        "active_classes": [
+          2,
+          4,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 479
+      },
+      {
+        "arrival_idx": 31,
+        "server_step": 31,
+        "wall_time": 5.1579,
+        "client_id": 7,
+        "start_version": 27,
+        "staleness": 4,
+        "active_classes": [
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 559
+      },
+      {
+        "arrival_idx": 32,
+        "server_step": 32,
+        "wall_time": 5.3925,
+        "client_id": 0,
+        "start_version": 18,
+        "staleness": 14,
+        "active_classes": [
+          0,
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 358
+      },
+      {
+        "arrival_idx": 33,
+        "server_step": 33,
+        "wall_time": 5.7214,
+        "client_id": 7,
+        "start_version": 32,
+        "staleness": 1,
+        "active_classes": [
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 495
+      },
+      {
+        "arrival_idx": 34,
+        "server_step": 34,
+        "wall_time": 5.8145,
+        "client_id": 9,
+        "start_version": 29,
+        "staleness": 5,
+        "active_classes": [
+          2,
+          4,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 915
+      },
+      {
+        "arrival_idx": 35,
+        "server_step": 35,
+        "wall_time": 5.9044,
+        "client_id": 1,
+        "start_version": 28,
+        "staleness": 7,
+        "active_classes": [
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 487
+      },
+      {
+        "arrival_idx": 36,
+        "server_step": 36,
+        "wall_time": 5.9329,
+        "client_id": 8,
+        "start_version": 19,
+        "staleness": 17,
+        "active_classes": [
+          0,
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 601
+      },
+      {
+        "arrival_idx": 37,
+        "server_step": 37,
+        "wall_time": 6.0404,
+        "client_id": 2,
+        "start_version": 13,
+        "staleness": 24,
+        "active_classes": [
+          0,
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 679
+      },
+      {
+        "arrival_idx": 38,
+        "server_step": 38,
+        "wall_time": 6.3303,
+        "client_id": 7,
+        "start_version": 34,
+        "staleness": 4,
+        "active_classes": [
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 662
+      },
+      {
+        "arrival_idx": 39,
+        "server_step": 39,
+        "wall_time": 6.4492,
+        "client_id": 3,
+        "start_version": 12,
+        "staleness": 27,
+        "active_classes": [
+          2,
+          4,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 284
+      },
+      {
+        "arrival_idx": 40,
+        "server_step": 40,
+        "wall_time": 6.4576,
+        "client_id": 4,
+        "start_version": 30,
+        "staleness": 10,
+        "active_classes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "regime": 2,
+        "n_samples": 674
+      },
+      {
+        "arrival_idx": 41,
+        "server_step": 41,
+        "wall_time": 6.5708,
+        "client_id": 6,
+        "start_version": 26,
+        "staleness": 15,
+        "active_classes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "regime": 2,
+        "n_samples": 680
+      },
+      {
+        "arrival_idx": 42,
+        "server_step": 42,
+        "wall_time": 6.6919,
+        "client_id": 9,
+        "start_version": 35,
+        "staleness": 7,
+        "active_classes": [
+          2,
+          4,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 921
+      },
+      {
+        "arrival_idx": 43,
+        "server_step": 43,
+        "wall_time": 6.7019,
+        "client_id": 7,
+        "start_version": 39,
+        "staleness": 4,
+        "active_classes": [
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 628
+      },
+      {
+        "arrival_idx": 44,
+        "server_step": 44,
+        "wall_time": 6.9153,
+        "client_id": 1,
+        "start_version": 36,
+        "staleness": 8,
+        "active_classes": [
+          1,
+          3,
+          5
+        ],
+        "regime": 2,
+        "n_samples": 564
+      },
+      {
+        "arrival_idx": 45,
+        "server_step": 45,
+        "wall_time": 6.9505,
+        "client_id": 5,
+        "start_version": 31,
+        "staleness": 14,
+        "active_classes": [
+          1,
+          3,
+          5
+        ],
+        "regime": 2,
+        "n_samples": 412
+      },
+      {
+        "arrival_idx": 46,
+        "server_step": 46,
+        "wall_time": 6.9891,
+        "client_id": 0,
+        "start_version": 33,
+        "staleness": 13,
+        "active_classes": [
+          0,
+          2,
+          5
+        ],
+        "regime": 1,
+        "n_samples": 358
+      },
+      {
+        "arrival_idx": 47,
+        "server_step": 47,
+        "wall_time": 7.3405,
+        "client_id": 9,
+        "start_version": 43,
+        "staleness": 4,
+        "active_classes": [
+          1,
+          3,
+          5
+        ],
+        "regime": 2,
+        "n_samples": 953
+      },
+      {
+        "arrival_idx": 48,
+        "server_step": 48,
+        "wall_time": 7.4306,
+        "client_id": 7,
+        "start_version": 44,
+        "staleness": 4,
+        "active_classes": [
+          1,
+          3,
+          5
+        ],
+        "regime": 2,
+        "n_samples": 942
+      },
+      {
+        "arrival_idx": 49,
+        "server_step": 49,
+        "wall_time": 7.4545,
+        "client_id": 3,
+        "start_version": 40,
+        "staleness": 9,
+        "active_classes": [
+          1,
+          3,
+          5
+        ],
+        "regime": 2,
+        "n_samples": 562
+      },
+      {
+        "arrival_idx": 50,
+        "server_step": 50,
+        "wall_time": 7.8442,
+        "client_id": 1,
+        "start_version": 45,
+        "staleness": 5,
+        "active_classes": [
+          1,
+          3,
+          5
+        ],
+        "regime": 2,
+        "n_samples": 488
+      },
+      {
+        "arrival_idx": 51,
+        "server_step": 51,
+        "wall_time": 8.1343,
+        "client_id": 7,
+        "start_version": 49,
+        "staleness": 2,
+        "active_classes": [
+          1,
+          3,
+          5
+        ],
+        "regime": 2,
+        "n_samples": 738
+      },
+      {
+        "arrival_idx": 52,
+        "server_step": 52,
+        "wall_time": 8.2475,
+        "client_id": 2,
+        "start_version": 38,
+        "staleness": 14,
+        "active_classes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "regime": 2,
+        "n_samples": 359
+      },
+      {
+        "arrival_idx": 53,
+        "server_step": 53,
+        "wall_time": 8.2813,
+        "client_id": 4,
+        "start_version": 41,
+        "staleness": 12,
+        "active_classes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "regime": 2,
+        "n_samples": 685
+      },
+      {
+        "arrival_idx": 54,
+        "server_step": 54,
+        "wall_time": 8.5553,
+        "client_id": 3,
+        "start_version": 50,
+        "staleness": 4,
+        "active_classes": [
+          1,
+          3,
+          5
+        ],
+        "regime": 2,
+        "n_samples": 813
+      },
+      {
+        "arrival_idx": 55,
+        "server_step": 55,
+        "wall_time": 8.6743,
+        "client_id": 6,
+        "start_version": 42,
+        "staleness": 13,
+        "active_classes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "regime": 2,
+        "n_samples": 630
+      },
+      {
+        "arrival_idx": 56,
+        "server_step": 56,
+        "wall_time": 8.7189,
+        "client_id": 1,
+        "start_version": 51,
+        "staleness": 5,
+        "active_classes": [
+          1,
+          3,
+          5
+        ],
+        "regime": 2,
+        "n_samples": 593
+      },
+      {
+        "arrival_idx": 57,
+        "server_step": 57,
+        "wall_time": 8.7851,
+        "client_id": 7,
+        "start_version": 52,
+        "staleness": 5,
+        "active_classes": [
+          1,
+          3,
+          5
+        ],
+        "regime": 2,
+        "n_samples": 829
+      },
+      {
+        "arrival_idx": 58,
+        "server_step": 58,
+        "wall_time": 8.9091,
+        "client_id": 8,
+        "start_version": 37,
+        "staleness": 21,
+        "active_classes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "regime": 2,
+        "n_samples": 683
+      },
+      {
+        "arrival_idx": 59,
+        "server_step": 59,
+        "wall_time": 8.9463,
+        "client_id": 9,
+        "start_version": 48,
+        "staleness": 11,
+        "active_classes": [
+          1,
+          3,
+          5
+        ],
+        "regime": 2,
+        "n_samples": 771
+      }
+    ]
+  },
+  "edgeiiot_class_names": [
+    "DDoS",
+    "DoS/Flood",
+    "Scan/Recon",
+    "Injection",
+    "MITM/Malware",
+    "Benign"
+  ],
+  "edgeiiot_os_known_names": [
+    "DDoS",
+    "DoS/Flood",
+    "Scan/Recon",
+    "Benign"
+  ],
+  "edgeiiot_os_holdout_ids": [
+    3,
+    4
+  ],
+  "nslkdd_class_names": [
+    "Normal",
+    "DoS",
+    "Probe",
+    "R2L",
+    "U2R"
+  ]
+}
